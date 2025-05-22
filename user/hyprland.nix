@@ -41,7 +41,9 @@ in {
       monitor = [
         # "eDP-1, 1920x1080, 0x0, 1"
         # "HDMI-A-1, 2560x1440, 1920x0, 1"
-        ",preferred,auto,1"
+        "eDP-2, 1920x1080@165, 0x0, 1"
+        "HDMI-A-1, 3840x2160@60, 1920x0, 1.25"
+        # ",preferred,auto,1"
       ];
 
       general = {
@@ -191,7 +193,7 @@ in {
       };
 
       animations = {
-        enabled = "yes";
+        enabled = "false";
         bezier = "myBezier, 0.05, 0.9, 0.1, 1.05";
         animation = [
           "windows, 1, 5, myBezier"

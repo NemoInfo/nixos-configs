@@ -4,6 +4,7 @@
       # apps
       sioyek
       google-chrome
+      firefox
       alacritty
       icon-library
       nerdfonts

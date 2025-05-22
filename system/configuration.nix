@@ -22,7 +22,9 @@
       "networkmanager"
       "video"
       "wheel"
+      "dialout"
       "vboxusers"
+      "tty"
     ];
     shell = pkgs.zsh; # TODO: maybe remove
   };
