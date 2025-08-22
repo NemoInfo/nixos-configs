@@ -48,10 +48,8 @@ in {
         layout = "dwindle";
         resize_on_border = true;
         border_size = 4;
-        col = {
-          active_border = "0xff9679fe 0xff9A000C";
-          inactive_border = "0x227296ff";
-        };
+        "col.active_border" = "0xff9679fe 0xff9a000c 0xffffd700 45deg";
+        "col.inactive_border" = "0x227296ff";
       };
 
       misc = {

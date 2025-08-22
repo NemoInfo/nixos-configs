@@ -465,6 +465,8 @@ vim.g.typst_conceal = 1
 vim.g.typst_conceal_emoji = 1
 vim.g.typst_conceal_math = 0
 
+require("typst-preview").setup({invert_colors = "never"})
+
 --[[**************************************@******************************************
 *                                       LATEX                                       *
 *********************************************************************************--]]

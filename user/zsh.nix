@@ -10,6 +10,9 @@
     };
     shellAliases = { };
     initExtra = ''
+      if [ -n "$IN_NIX_SHELL" ]; then
+        ZSH_THEME="cloud"
+      fi
       if [[ -n "$THEME" ]]; then
         ZSH_THEME="$THEME"
       fi
