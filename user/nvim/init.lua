@@ -5,6 +5,7 @@ vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.smartindent = true
 vim.opt.cursorline = true
+vim.opt.swapfile = false
 vim.opt.cursorlineopt = "number"
 vim.opt.wrap = false
 vim.opt.expandtab = true
@@ -26,6 +27,7 @@ vim.keymap.set("n", "<leader>q", ":q<CR>", { noremap = true, silent = true })   
 vim.keymap.set("n", "<leader>Q", ":q!<CR>", { noremap = true, silent = true })               -- Quit force!
 vim.keymap.set("n", "<leader>R", ":luafile $MYVIMRC<CR>", { noremap = true, silent = true }) -- Reload config
 vim.keymap.set("n", "<leader>W", "<C-w>w", { noremap = true, silent = true })                -- Change window
+vim.g.lexima_enable_basic_rules = 1
 
 function _G.smart_bdelete_buffer()
   local bufnr = vim.api.nvim_get_current_buf()
@@ -50,6 +52,8 @@ vim.keymap.set("n", "<ESC>", function()
   vim.cmd("nohlsearch")
   return "<ESC>"
 end, { expr = true, noremap = true })
+
+require("hex").setup()
 
 -- Configure clipboard
 vim.opt.clipboard:append("unnamedplus")
@@ -178,7 +182,7 @@ vim.keymap.set("n", "<leader>sp", function()
   telescope_builtin.live_grep({ cwd = oil_or_buff_wd() })
 end, {})
 
-vim.keymap.set("n", "<leader>cw", function()
+vim.keymap.set("n", "<leader>fw", function()
   telescope_builtin.grep_string({ cwd = vim.uv.cwd() })
 end, {})
 vim.keymap.set("n", "<leader>cp", function()
@@ -317,10 +321,17 @@ local on_attach = function(_, bufnr)
   vim.keymap.set("n", "<leader>lh", vim.lsp.buf.signature_help, opts) -- Signature hint
   vim.keymap.set("n", "<leader>ln", vim.lsp.buf.rename, opts)        -- Rename variable
   vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action, opts)   -- Code actions
-  vim.keymap.set("n", "<leader>le", function()
-    vim.diagnostic.goto_next()
-    vim.cmd("normal! zz")
-  end, opts) -- Next error
+
+  local function goto_diagnositc(next, severity)
+    return function()
+      local fn = next and vim.diagnostic.goto_next or vim.diagnostic.goto_prev
+      fn({ wrap = true })
+      vim.cmd("normal! zz")
+    end
+  end
+
+  vim.keymap.set("n", "<leader>ej", goto_diagnositc(true), opts) -- Code actions
+  vim.keymap.set("n", "<leader>ek", goto_diagnositc(false), opts) -- Code actions
 end
 
 local lspconfig = require("lspconfig")
@@ -568,3 +579,88 @@ local function _lazygit_open()
 end
 
 vim.keymap.set("n", "<leader>g", _lazygit_open, { noremap = true, silent = true })
+
+--[[**************************************@*****************************************
+*                                    TREESITER                                     *
+********************************************************************************--]]
+require("nvim-treesitter.configs").setup({
+  highlight = { enable = true },
+  textobjects = {
+    select = {
+      enable = true,
+      lookahead = true,
+      keymaps = {
+        ["aa"] = "@parameter.outer",
+        ["ia"] = "@parameter.inner",
+        ["af"] = "@function.outer",
+        ["if"] = "@function.inner",
+      },
+    },
+    swap = {
+      enable = true,
+      swap_next = {
+        ["<leader>a"] = "@parameter.inner",
+      },
+      swap_previous = {
+        ["<leader>A"] = "@parameter.inner",
+      },
+    },
+  },
+  textsubjects = {
+    enable = true,
+    prev_selection = ",",
+    keymaps = {
+      ["."] = "textsubjects-smart",
+      ["a;"] = "textsubjects-container-outer",
+      ["i;"] = "textsubjects-container-inner",
+    },
+  },
+})
+
+--[[**************************************@*****************************************
+*                                ASYNCRUN & FLOATERM                               *
+********************************************************************************--]]
+vim.g.floaterm_autoinsert = false
+vim.g.asyncrun_open = 0
+vim.keymap.set("n", "<A-s>", ":FloatermToggle<CR>", { noremap = true })
+vim.keymap.set("t", "<A-s>", "<C-\\><C-n>:FloatermToggle<CR>", { noremap = true })
+vim.api.nvim_create_user_command("AsyncRunTerm", function(opts)
+  local cmd = table.concat(opts.fargs, " ")
+  vim.cmd("AsyncRun -mode=term -pos=floaterm_reuse " .. cmd)
+end, { nargs = "+", complete = "shellcmd" })
+
+vim.keymap.set("n", "gf", function()
+  if vim.bo.buftype == "terminal" then
+    local path = vim.fn.expand("<cfile>")
+    local word = vim.fn.expand("<cWORD>")
+    local line = nil
+    local col = nil
+
+    local colon_pos = word:find(":")
+    if colon_pos then
+      line = word:sub(colon_pos + 1)
+      line, col = line:match("^(%d+):(%d+)")
+      if line then
+        line = tonumber(line)
+      end
+      if col then
+        col = tonumber(col)
+      end
+    end
+
+    vim.cmd("FloatermHide")
+    local buf = vim.fn.bufnr(path)
+    if buf ~= -1 then
+      vim.cmd("buffer " .. buf)
+    else
+      vim.cmd("edit " .. path)
+    end
+    if line ~= nil then
+      vim.api.nvim_win_set_cursor(0, { line, col - 1 })
+    end
+  else
+    vim.cmd("normal! gf")
+  end
+end, { noremap = true, silent = true })
+
+require("nvim-surround").setup()

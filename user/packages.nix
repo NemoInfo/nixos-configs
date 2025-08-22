@@ -5,9 +5,8 @@
       sioyek
       google-chrome
       firefox
+      gimp
       alacritty
-      icon-library
-      nerdfonts
       discord
       inkscape
       obs-studio
@@ -15,6 +14,11 @@
       # bottles
       # virtualbox
 
+      # Fonts
+      libertinus # TODO: move these to system fonts
+      nerdfonts
+      liberation_ttf
+      icon-library
       # cli tools
       ripgrep
       lazygit
@@ -23,6 +27,7 @@
       railway
       cloc
       tree
+      (btop.override { cudaSupport = true; })
 
       # languages
       gcc # C compiler

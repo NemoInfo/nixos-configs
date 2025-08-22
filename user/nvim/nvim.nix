@@ -31,6 +31,13 @@
         typst-vim
         nvim-ufo
         nvim-treesitter.withAllGrammars
+        nvim-treesitter-textobjects
+        nvim-treesitter-textsubjects
+        lexima-vim
+        hex-nvim
+        asyncrun-vim
+        vim-floaterm
+        nvim-surround
       ];
       new = with latest.legacyPackages.x86_64-linux.vimPlugins; [
         typst-preview-nvim

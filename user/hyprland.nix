@@ -39,9 +39,7 @@ in {
       exec-once = [ "ags -b hypr" "hyprctl setcursor Qogir 24" "fragments" ];
 
       monitor = [
-        # "eDP-1, 1920x1080, 0x0, 1"
-        # "HDMI-A-1, 2560x1440, 1920x0, 1"
-        "eDP-2, 1920x1080@165, 0x0, 1"
+        "eDP-1, 1920x1080@165, 0x0, 1"
         "HDMI-A-1, 3840x2160@60, 1920x0, 1.25"
         # ",preferred,auto,1"
       ];
@@ -49,6 +47,11 @@ in {
       general = {
         layout = "dwindle";
         resize_on_border = true;
+        border_size = 4;
+        col = {
+          active_border = "0xff9679fe 0xff9A000C";
+          inactive_border = "0x227296ff";
+        };
       };
 
       misc = {
@@ -173,6 +176,7 @@ in {
         [ "SUPER, mouse:273, resizewindow" "SUPER, mouse:272, movewindow" ];
 
       decoration = {
+        rounding = 10;
         drop_shadow = "yes";
         shadow_range = 8;
         shadow_render_power = 2;

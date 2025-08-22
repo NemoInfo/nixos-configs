@@ -28,6 +28,10 @@
   # packages
   environment.systemPackages = with pkgs; [ home-manager neovim git wget ];
 
+
+  # fonts
+  fonts.packages = with pkgs; [ libertinus nerdfonts ];
+
   # services
   services = {
     xserver = {
