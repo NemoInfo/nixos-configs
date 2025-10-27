@@ -13,6 +13,8 @@
       vlc
       # bottles
       # virtualbox
+      steam
+      syncthing
 
       # Fonts
       libertinus # TODO: move these to system fonts
@@ -28,6 +30,8 @@
       cloc
       tree
       (btop.override { cudaSupport = true; })
+      helix
+      wgnord
 
       # languages
       gcc # C compiler
@@ -58,6 +62,7 @@
     latestList = with latest.legacyPackages.x86_64-linux; [
       typst # f*ck latex
       tinymist
+      hayagriva
     ];
   in pkgList ++ latestList;
 }

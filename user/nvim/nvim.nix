@@ -38,6 +38,7 @@
         asyncrun-vim
         vim-floaterm
         nvim-surround
+        leap-nvim
       ];
       new = with latest.legacyPackages.x86_64-linux.vimPlugins; [
         typst-preview-nvim

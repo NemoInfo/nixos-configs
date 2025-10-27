@@ -28,9 +28,8 @@
   # packages
   environment.systemPackages = with pkgs; [ home-manager neovim git wget ];
 
-
   # fonts
-  fonts.packages = with pkgs; [ libertinus nerdfonts ];
+  fonts.packages = with pkgs; [ libertinus nerdfonts newcomputermodern ];
 
   # services
   services = {
@@ -79,6 +78,34 @@
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/54e2a738-bbb8-4a02-8d4d-869d5204f1a5";
     fsType = "ext4";
+  };
+
+  services.syncthing = {
+    enable = true;
+    openDefaultPorts = true;
+    user = "aaron";
+    configDir = "/home/aaron/.config/syncthing";
+    settings = {
+      gui = {
+        user = "aaron";
+        password = "n2e0m0o3";
+      };
+      devices = {
+        ipad.id =
+          "5TXZOVM-6H3VBNO-CV63ZNF-SV3G4GQ-MJLI4QY-Z5IPOAH-G7TWCXB-OMZAUQV";
+        phone.id =
+          "V27G7DT-V56JRVN-UDE4MHF-3HVD3TU-XQ4S55I-CHEQ4GF-PNMOFRO-4RQRLAH";
+      };
+      folders = {
+        "Vault" = {
+          path = "/home/aaron/Vault";
+          devices = [ "ipad" "phone" ];
+          ignorePerms = false;
+          type = "sendreceive";
+        };
+      };
+    };
+    extraFlags = [ "--no-default-folder" ];
   };
 
   system.stateVersion = "24.05";

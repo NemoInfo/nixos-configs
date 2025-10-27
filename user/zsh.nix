@@ -8,7 +8,10 @@
       plugins = [ "git" ];
       theme = "robbyrussell";
     };
-    shellAliases = { };
+    shellAliases = {
+      "haya" = ''
+        clippaste > /tmp/thing.bib && hayagriva /tmp/thing.bib | clipcopy && echo "✔ YAML copied to clipboard"'';
+    };
     initExtra = ''
       if [ -n "$IN_NIX_SHELL" ]; then
         ZSH_THEME="cloud"

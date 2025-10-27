@@ -40,7 +40,7 @@ in {
 
       monitor = [
         "eDP-1, 1920x1080@165, 0x0, 1"
-        "HDMI-A-1, 3840x2160@60, 1920x0, 1.25"
+        "HDMI-A-1, 2560x1440@144, 1920x0, 1"
         # ",preferred,auto,1"
       ];
 
@@ -75,7 +75,7 @@ in {
       dwindle = {
         pseudotile = "yes";
         preserve_split = "yes";
-        # no_gaps_when_only = "yes";
+        no_gaps_when_only = "yes";
       };
 
       gestures = {
