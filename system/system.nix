@@ -26,7 +26,14 @@
   programs.dconf.enable = true;
 
   # packages
-  environment.systemPackages = with pkgs; [ home-manager neovim git wget ];
+  environment.systemPackages = with pkgs; [
+    home-manager
+    neovim
+    git
+    wget
+    libnotify
+    jq
+  ];
 
   # fonts
   fonts.packages = with pkgs; [ libertinus nerdfonts newcomputermodern ];
@@ -106,6 +113,19 @@
       };
     };
     extraFlags = [ "--no-default-folder" ];
+  };
+
+  systemd.user.services.syncthing-notify = {
+    description = "Notify when Syncthing folders finish syncing";
+    after = [ "syncthing.service" ];
+    wants = [ "syncthing.service" ];
+    serviceConfig = {
+      Environment = "PATH=/run/current-system/sw/bin/";
+      ExecStart = "/home/aaron/.dotfiles/system/syncthing-sync.sh";
+      Restart = "always";
+      RestartSec = 10;
+    };
+    wantedBy = [ "default.target" ];
   };
 
   system.stateVersion = "24.05";
