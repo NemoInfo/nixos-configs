@@ -1,4 +1,4 @@
-{ config, pkgs, username, latest, ... }: {
+{ config, pkgs, username, ... }: {
   imports = [
     ./ags.nix
     ./alacritty.nix

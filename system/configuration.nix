@@ -1,4 +1,4 @@
-{ inputs, username, pkgs, ... }: {
+{ username, pkgs, ... }: {
   imports = [
     ./audio.nix
     ./hardware-configuration.nix

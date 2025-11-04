@@ -1,35 +1,12 @@
 {
-  description = "Dotfiles flake";
+  description = "FVKVRVND";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    latest.url = "github:nixos/nixpkgs/nixos-unstable";
-
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-25.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
-
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
-    };
-
-    hyprland-hyprspace = {
-      url = "github:KZDKM/Hyprspace";
-      inputs.hyprland.follows = "hyprland";
-    };
-
-    matugen.url = "github:InioX/matugen?ref=v2.2.0";
-    ags.url = "github:Aylur/ags";
-    astal.url = "github:Aylur/astal";
-
-    lf-icons = {
-      url = "github:gokcehan/lf";
-      flake = false;
-    };
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:
@@ -42,16 +19,9 @@
         config.allowUnfree = true;
       };
     in {
-      packages.x86_64-linux.default =
-        nixpkgs.legacyPackages.x86_64-linux.callPackage ./ags {
-          inherit inputs;
-        };
-
       nixosConfigurations."${hostname}" = nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs username hostname system;
-          asztal = self.packages.x86_64-linux.default;
-        };
+        inherit system;
+        specialArgs = { inherit inputs username hostname; };
         modules = [ ./system/configuration.nix ];
       };
 
